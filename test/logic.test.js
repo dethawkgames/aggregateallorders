@@ -24,7 +24,7 @@ test('6am ET boundaries handle EDT and EST', () => {
   assert.deepEqual(b.map(x => x.toISOString()), ['2026-10-06T10:00:00.000Z', '2026-10-07T10:00:00.000Z', '2026-10-08T10:00:00.000Z']);
   // exactly on the boundary counts; one second before does not
   assert.equal(cutoffsBetween(new Date(et('10-05', '14:00')), new Date('2026-10-06T10:00:00Z')).length, 1);
-  assert.equal(cutoffsBetween(new Date(et('10-05', '14:00')), new Date('2026-10-06T09:59:59Z')).length, 0);
+  assert.equal(cutoffsBetween(new Date(et('10-05', '14:00')), new  Date('2026-10-06T09:59:59Z')).length, 0);
   // across the fall-back weekend
   const w = cutoffsBetween(new Date('2026-10-31T12:00:00Z'), new Date('2026-11-02T12:00:00Z'));
   assert.deepEqual(w.map(x => x.toISOString()), ['2026-11-01T11:00:00.000Z', '2026-11-02T11:00:00.000Z']);
